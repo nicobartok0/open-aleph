@@ -1,0 +1,32 @@
+{
+  "openAlephApp": {
+    "prestamo": {
+      "home": {
+        "title": "Prestamos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Prestamo",
+        "createOrEditLabel": "Crear o editar Prestamo",
+        "notFound": "Ningún Prestamos encontrado"
+      },
+      "created": "Un nuevo Prestamo ha sido creado con el identificador {{ param }}",
+      "updated": "Un Prestamo ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Prestamo ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Prestamo {{ id }}?"
+      },
+      "detail": {
+        "title": "Prestamo"
+      },
+      "id": "ID",
+      "prestadoEn": "Prestado En",
+      "venceEn": "Vence En",
+      "devueltoEn": "Devuelto En",
+      "notas": "Notas",
+      "ejemplar": "Ejemplar",
+      "usuario": "Usuario",
+      "help": {
+        "devueltoEn": "Nulo mientras el prestamo esta vigente."
+      }
+    }
+  }
+}

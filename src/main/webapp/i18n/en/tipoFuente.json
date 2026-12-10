@@ -1,0 +1,11 @@
+{
+  "openAlephApp": {
+    "TipoFuente": {
+      "null": "",
+      "OPEN_LIBRARY": "OPEN_LIBRARY",
+      "APPLE_BOOKS": "APPLE_BOOKS",
+      "INTERNET_ARCHIVE": "INTERNET_ARCHIVE",
+      "OPEN_ALEPH": "OPEN_ALEPH"
+    }
+  }
+}

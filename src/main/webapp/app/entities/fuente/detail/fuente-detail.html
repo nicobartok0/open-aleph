@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (fuente(); as fuenteRef) {
+      <div>
+        <h2 data-cy="fuenteDetailsHeading"><span jhiTranslate="openAlephApp.fuente.detail.title">Fuente</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ fuenteRef.id }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.fuente.help.nombre' | translate" jhiTranslate="openAlephApp.fuente.nombre">Nombre</span>
+          </dt>
+          <dd>
+            <span>{{ fuenteRef.nombre }}</span>
+          </dd>
+          <dt><span [ngbTooltip]="'openAlephApp.fuente.help.tipo' | translate" jhiTranslate="openAlephApp.fuente.tipo">Tipo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'openAlephApp.TipoFuente.' + (fuenteRef.tipo ?? 'null')">{{
+              {
+                null: '',
+                OPEN_LIBRARY: 'OPEN_LIBRARY',
+                APPLE_BOOKS: 'APPLE_BOOKS',
+                INTERNET_ARCHIVE: 'INTERNET_ARCHIVE',
+                OPEN_ALEPH: 'OPEN_ALEPH',
+              }[fuenteRef.tipo ?? 'null']
+            }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.fuente.help.apiUrl' | translate" jhiTranslate="openAlephApp.fuente.apiUrl">Api Url</span>
+          </dt>
+          <dd>
+            <span>{{ fuenteRef.apiUrl }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.fuente.help.activa' | translate" jhiTranslate="openAlephApp.fuente.activa">Activa</span>
+          </dt>
+          <dd>
+            <span>{{ fuenteRef.activa }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.fuente.help.timeoutMs' | translate" jhiTranslate="openAlephApp.fuente.timeoutMs"
+              >Timeout Ms</span
+            >
+          </dt>
+          <dd>
+            <span>{{ fuenteRef.timeoutMs }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/fuente', fuenteRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

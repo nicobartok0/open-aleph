@@ -1,0 +1,184 @@
+<div>
+  <h2 id="page-heading" data-cy="ResultadoDeConsultaHeading">
+    <span jhiTranslate="openAlephApp.resultadoDeConsulta.home.title">Resultado De Consultas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="openAlephApp.resultadoDeConsulta.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-resultado-de-consulta"
+        [routerLink]="['/resultado-de-consulta/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="openAlephApp.resultadoDeConsulta.home.createLabel">Crear nuevo Resultado De Consulta</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (resultadoDeConsultas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="openAlephApp.resultadoDeConsulta.home.notFound">Ningún Resultado De Consultas encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="idRemoto">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.resultadoDeConsulta.idRemoto">Id Remoto</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tituloCrudo">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.resultadoDeConsulta.tituloCrudo">Titulo Crudo</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="autorCrudo">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.resultadoDeConsulta.autorCrudo">Autor Crudo</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="anioCrudo">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.resultadoDeConsulta.anioCrudo">Anio Crudo</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="puntaje">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.resultadoDeConsulta.puntaje">Puntaje</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="consulta.termino">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.resultadoDeConsulta.consulta">Consulta</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fuente.nombre">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.resultadoDeConsulta.fuente">Fuente</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="obra.titulo">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.resultadoDeConsulta.obra">Obra</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (resultadoDeConsulta of resultadoDeConsultas(); track trackId(resultadoDeConsulta)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/resultado-de-consulta', resultadoDeConsulta.id, 'view']">{{ resultadoDeConsulta.id }}</a>
+              </td>
+              <td>{{ resultadoDeConsulta.idRemoto }}</td>
+              <td>{{ resultadoDeConsulta.tituloCrudo }}</td>
+              <td>{{ resultadoDeConsulta.autorCrudo }}</td>
+              <td>{{ resultadoDeConsulta.anioCrudo }}</td>
+              <td>{{ resultadoDeConsulta.puntaje }}</td>
+              <td>
+                @if (resultadoDeConsulta.consulta) {
+                  <div>
+                    <a [routerLink]="['/consulta', resultadoDeConsulta.consulta.id, 'view']">{{ resultadoDeConsulta.consulta.termino }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (resultadoDeConsulta.fuente) {
+                  <div>
+                    <a [routerLink]="['/fuente', resultadoDeConsulta.fuente.id, 'view']">{{ resultadoDeConsulta.fuente.nombre }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (resultadoDeConsulta.obra) {
+                  <div>
+                    <a [routerLink]="['/obra', resultadoDeConsulta.obra.id, 'view']">{{ resultadoDeConsulta.obra.titulo }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/resultado-de-consulta', resultadoDeConsulta.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/resultado-de-consulta', resultadoDeConsulta.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(resultadoDeConsulta)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (resultadoDeConsultas().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

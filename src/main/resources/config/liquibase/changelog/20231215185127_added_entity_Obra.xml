@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity Obra.
+    -->
+    <changeSet id="20231215185127-1" author="jhipster">
+        <createTable tableName="obra" remarks="Una obra, en el sentido en que la entiende el dominio: el libro que\nel usuario busca, no la edicion concreta ni el archivo digital.\n\nLa misma obra puede existir en varias fuentes con titulos distintos\n(&quot;Noches Blancas&quot; en Open Library, &quot;Las noches blancas&quot; en Internet\nArchive). Por eso existe `tituloNormalizado`: es la clave con la que\nel portal decide que dos resultados son la misma obra.">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="titulo" type="varchar(300)" remarks="Titulo tal como lo publica la fuente.">
+                <constraints nullable="false" />
+            </column>
+            <column name="titulo_normalizado" type="varchar(300)" remarks="Titulo normalizado: sin tildes, sin puntuacion y sin palabras vacias. Es la clave de fusion.">
+                <constraints nullable="false" />
+            </column>
+            <column name="anio_original" type="integer" remarks="Anio de la primera publicacion de la obra.">
+                <constraints nullable="true" />
+            </column>
+            <column name="sinopsis" type="varchar(4000)" remarks="Sinopsis o descripcion, si la fuente la ofrece.">
+                <constraints nullable="true" />
+            </column>
+            <column name="portada_url" type="varchar(500)" remarks="URL de la portada del libro.">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20231215185127-1-relations" author="jhipster">
+
+        <createTable tableName="rel_obra__autor">
+            <column name="autor_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="obra_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey columnNames="obra_id, autor_id" tableName="rel_obra__autor"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20231215185127-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/obra.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="obra"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="titulo" type="string"/>
+            <column name="titulo_normalizado" type="string"/>
+            <column name="anio_original" type="numeric"/>
+            <column name="sinopsis" type="string"/>
+            <column name="portada_url" type="string"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

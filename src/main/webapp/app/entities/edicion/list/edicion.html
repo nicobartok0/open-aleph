@@ -1,0 +1,170 @@
+<div>
+  <h2 id="page-heading" data-cy="EdicionHeading">
+    <span jhiTranslate="openAlephApp.edicion.home.title">Edicions</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="openAlephApp.edicion.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-edicion"
+        [routerLink]="['/edicion/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="openAlephApp.edicion.home.createLabel">Crear nuevo Edicion</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (edicions().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="openAlephApp.edicion.home.notFound">Ningún Edicions encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="isbn">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.edicion.isbn">Isbn</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="editorial">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.edicion.editorial">Editorial</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="anioEdicion">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.edicion.anioEdicion">Anio Edicion</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="paginas">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.edicion.paginas">Paginas</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="idioma">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.edicion.idioma">Idioma</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="idRemoto">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.edicion.idRemoto">Id Remoto</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="enlaceLectura">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.edicion.enlaceLectura">Enlace Lectura</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="formatoLectura">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.edicion.formatoLectura">Formato Lectura</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="obra.titulo">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.edicion.obra">Obra</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fuente.nombre">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.edicion.fuente">Fuente</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
+          @for (edicion of edicions(); track trackId(edicion)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/edicion', edicion.id, 'view']">{{ edicion.id }}</a>
+              </td>
+              <td>{{ edicion.isbn }}</td>
+              <td>{{ edicion.editorial }}</td>
+              <td>{{ edicion.anioEdicion }}</td>
+              <td>{{ edicion.paginas }}</td>
+              <td [jhiTranslate]="'openAlephApp.Idioma.' + (edicion.idioma ?? 'null')">
+                {{ { null: '', ES: 'ES', EN: 'EN', PT: 'PT', FR: 'FR', DE: 'DE', IT: 'IT', OTRO: 'OTRO' }[edicion.idioma ?? 'null'] }}
+              </td>
+              <td>{{ edicion.idRemoto }}</td>
+              <td>{{ edicion.enlaceLectura }}</td>
+              <td [jhiTranslate]="'openAlephApp.FormatoLectura.' + (edicion.formatoLectura ?? 'null')">
+                {{ { null: '', PDF: 'PDF', EPUB: 'EPUB', HTML: 'HTML', TEXTO_IMPRESO: 'TEXTO_IMPRESO' }[edicion.formatoLectura ?? 'null'] }}
+              </td>
+              <td>
+                @if (edicion.obra) {
+                  <div>
+                    <a [routerLink]="['/obra', edicion.obra.id, 'view']">{{ edicion.obra.titulo }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (edicion.fuente) {
+                  <div>
+                    <a [routerLink]="['/fuente', edicion.fuente.id, 'view']">{{ edicion.fuente.nombre }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/edicion', edicion.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/edicion', edicion.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(edicion)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

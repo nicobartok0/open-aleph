@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity ResultadoDeConsulta.
+    -->
+    <changeSet id="20231215185727-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="consulta_id"
+                                 baseTableName="resultado_de_consulta"
+                                 constraintName="fk_resultado_de_consulta__consulta_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="consulta"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="fuente_id"
+                                 baseTableName="resultado_de_consulta"
+                                 constraintName="fk_resultado_de_consulta__fuente_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="fuente"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="obra_id"
+                                 baseTableName="resultado_de_consulta"
+                                 constraintName="fk_resultado_de_consulta__obra_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="obra"
+                                 />
+    </changeSet>
+</databaseChangeLog>

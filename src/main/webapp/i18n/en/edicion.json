@@ -1,0 +1,40 @@
+{
+  "openAlephApp": {
+    "edicion": {
+      "home": {
+        "title": "Edicions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Edicion",
+        "createOrEditLabel": "Create or edit a Edicion",
+        "notFound": "No Edicions found"
+      },
+      "created": "A new Edicion is created with identifier {{ param }}",
+      "updated": "A Edicion is updated with identifier {{ param }}",
+      "deleted": "A Edicion is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Edicion {{ id }}?"
+      },
+      "detail": {
+        "title": "Edicion"
+      },
+      "id": "ID",
+      "isbn": "Isbn",
+      "editorial": "Editorial",
+      "anioEdicion": "Anio Edicion",
+      "paginas": "Paginas",
+      "idioma": "Idioma",
+      "idRemoto": "Id Remoto",
+      "enlaceLectura": "Enlace Lectura",
+      "formatoLectura": "Formato Lectura",
+      "obra": "Obra",
+      "fuente": "Fuente",
+      "ejemplar": "Ejemplar",
+      "help": {
+        "isbn": "ISBN de la edicion, si la fuente lo conoce.",
+        "idRemoto": "La fuente de la que se obtuvo esta edicion.",
+        "enlaceLectura": "Donde se puede leer o descargar.",
+        "formatoLectura": "En que formato se puede leer."
+      }
+    }
+  }
+}

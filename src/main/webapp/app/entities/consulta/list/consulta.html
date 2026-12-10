@@ -1,0 +1,148 @@
+<div>
+  <h2 id="page-heading" data-cy="ConsultaHeading">
+    <span jhiTranslate="openAlephApp.consulta.home.title">Consultas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="openAlephApp.consulta.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-consulta"
+        [routerLink]="['/consulta/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="openAlephApp.consulta.home.createLabel">Crear nuevo Consulta</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (consultas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="openAlephApp.consulta.home.notFound">Ningún Consultas encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="termino">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.consulta.termino">Termino</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ejecutadaEn">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.consulta.ejecutadaEn">Ejecutada En</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="duracionMs">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.consulta.duracionMs">Duracion Ms</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cantidadTotal">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.consulta.cantidadTotal">Cantidad Total</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cantidadFusionada">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.consulta.cantidadFusionada">Cantidad Fusionada</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="exito">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.consulta.exito">Exito</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuario.login">
+              <div class="d-flex">
+                <span jhiTranslate="openAlephApp.consulta.usuario">Usuario</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
+          @for (consulta of consultas(); track trackId(consulta)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/consulta', consulta.id, 'view']">{{ consulta.id }}</a>
+              </td>
+              <td>{{ consulta.termino }}</td>
+              <td>{{ consulta.ejecutadaEn | formatMediumDatetime }}</td>
+              <td>{{ consulta.duracionMs }}</td>
+              <td>{{ consulta.cantidadTotal }}</td>
+              <td>{{ consulta.cantidadFusionada }}</td>
+              <td>{{ consulta.exito }}</td>
+              <td>
+                {{ consulta.usuario?.login }}
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <button
+                    type="submit"
+                    [routerLink]="['/resultado-de-consulta']"
+                    [queryParams]="{ 'filter[consultaId.in]': consulta.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('openAlephApp.consulta.resultado' | translate) }"
+                      >Show Resultado</span
+                    >
+                  </button>
+                  <a [routerLink]="['/consulta', consulta.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/consulta', consulta.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(consulta)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

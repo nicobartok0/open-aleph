@@ -1,0 +1,37 @@
+{
+  "openAlephApp": {
+    "resultadoDeConsulta": {
+      "home": {
+        "title": "Resultado De Consultas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Resultado De Consulta",
+        "createOrEditLabel": "Crear o editar Resultado De Consulta",
+        "notFound": "Ningún Resultado De Consultas encontrado"
+      },
+      "created": "Un nuevo Resultado De Consulta ha sido creado con el identificador {{ param }}",
+      "updated": "Un Resultado De Consulta ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Resultado De Consulta ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Resultado De Consulta {{ id }}?"
+      },
+      "detail": {
+        "title": "Resultado De Consulta"
+      },
+      "id": "ID",
+      "idRemoto": "Id Remoto",
+      "tituloCrudo": "Titulo Crudo",
+      "autorCrudo": "Autor Crudo",
+      "anioCrudo": "Anio Crudo",
+      "puntaje": "Puntaje",
+      "consulta": "Consulta",
+      "fuente": "Fuente",
+      "obra": "Obra",
+      "help": {
+        "idRemoto": "Identificador del resultado dentro de la fuente.",
+        "tituloCrudo": "Titulo tal como lo devolvio la fuente.",
+        "autorCrudo": "Autor tal como lo devolvio la fuente.",
+        "puntaje": "Puntaje de relevancia que asigno la fuente."
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (resultadoDeConsulta(); as resultadoDeConsultaRef) {
+      <div>
+        <h2 data-cy="resultadoDeConsultaDetailsHeading">
+          <span jhiTranslate="openAlephApp.resultadoDeConsulta.detail.title">Resultado De Consulta</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ resultadoDeConsultaRef.id }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'openAlephApp.resultadoDeConsulta.help.idRemoto' | translate"
+              jhiTranslate="openAlephApp.resultadoDeConsulta.idRemoto"
+              >Id Remoto</span
+            >
+          </dt>
+          <dd>
+            <span>{{ resultadoDeConsultaRef.idRemoto }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'openAlephApp.resultadoDeConsulta.help.tituloCrudo' | translate"
+              jhiTranslate="openAlephApp.resultadoDeConsulta.tituloCrudo"
+              >Titulo Crudo</span
+            >
+          </dt>
+          <dd>
+            <span>{{ resultadoDeConsultaRef.tituloCrudo }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'openAlephApp.resultadoDeConsulta.help.autorCrudo' | translate"
+              jhiTranslate="openAlephApp.resultadoDeConsulta.autorCrudo"
+              >Autor Crudo</span
+            >
+          </dt>
+          <dd>
+            <span>{{ resultadoDeConsultaRef.autorCrudo }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.resultadoDeConsulta.anioCrudo">Anio Crudo</span></dt>
+          <dd>
+            <span>{{ resultadoDeConsultaRef.anioCrudo }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'openAlephApp.resultadoDeConsulta.help.puntaje' | translate"
+              jhiTranslate="openAlephApp.resultadoDeConsulta.puntaje"
+              >Puntaje</span
+            >
+          </dt>
+          <dd>
+            <span>{{ resultadoDeConsultaRef.puntaje }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.resultadoDeConsulta.consulta">Consulta</span></dt>
+          <dd>
+            @if (resultadoDeConsulta()!.consulta) {
+              <div>
+                <a [routerLink]="['/consulta', resultadoDeConsulta()!.consulta?.id, 'view']">{{
+                  resultadoDeConsultaRef.consulta?.termino
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.resultadoDeConsulta.fuente">Fuente</span></dt>
+          <dd>
+            @if (resultadoDeConsulta()!.fuente) {
+              <div>
+                <a [routerLink]="['/fuente', resultadoDeConsulta()!.fuente?.id, 'view']">{{ resultadoDeConsultaRef.fuente?.nombre }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.resultadoDeConsulta.obra">Obra</span></dt>
+          <dd>
+            @if (resultadoDeConsulta()!.obra) {
+              <div>
+                <a [routerLink]="['/obra', resultadoDeConsulta()!.obra?.id, 'view']">{{ resultadoDeConsultaRef.obra?.titulo }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/resultado-de-consulta', resultadoDeConsultaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

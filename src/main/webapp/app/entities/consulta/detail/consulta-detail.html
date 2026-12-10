@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (consulta(); as consultaRef) {
+      <div>
+        <h2 data-cy="consultaDetailsHeading"><span jhiTranslate="openAlephApp.consulta.detail.title">Consulta</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ consultaRef.id }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.consulta.help.termino' | translate" jhiTranslate="openAlephApp.consulta.termino"
+              >Termino</span
+            >
+          </dt>
+          <dd>
+            <span>{{ consultaRef.termino }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.consulta.ejecutadaEn">Ejecutada En</span></dt>
+          <dd>
+            <span>{{ consultaRef.ejecutadaEn | formatMediumDatetime }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.consulta.help.duracionMs' | translate" jhiTranslate="openAlephApp.consulta.duracionMs"
+              >Duracion Ms</span
+            >
+          </dt>
+          <dd>
+            <span>{{ consultaRef.duracionMs }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.consulta.help.cantidadTotal' | translate" jhiTranslate="openAlephApp.consulta.cantidadTotal"
+              >Cantidad Total</span
+            >
+          </dt>
+          <dd>
+            <span>{{ consultaRef.cantidadTotal }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'openAlephApp.consulta.help.cantidadFusionada' | translate"
+              jhiTranslate="openAlephApp.consulta.cantidadFusionada"
+              >Cantidad Fusionada</span
+            >
+          </dt>
+          <dd>
+            <span>{{ consultaRef.cantidadFusionada }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.consulta.help.exito' | translate" jhiTranslate="openAlephApp.consulta.exito">Exito</span>
+          </dt>
+          <dd>
+            <span>{{ consultaRef.exito }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.consulta.usuario">Usuario</span></dt>
+          <dd>
+            <span>{{ consultaRef.usuario?.login }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/consulta', consultaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

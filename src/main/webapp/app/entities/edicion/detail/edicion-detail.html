@@ -1,0 +1,94 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (edicion(); as edicionRef) {
+      <div>
+        <h2 data-cy="edicionDetailsHeading"><span jhiTranslate="openAlephApp.edicion.detail.title">Edicion</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ edicionRef.id }}</span>
+          </dd>
+          <dt><span [ngbTooltip]="'openAlephApp.edicion.help.isbn' | translate" jhiTranslate="openAlephApp.edicion.isbn">Isbn</span></dt>
+          <dd>
+            <span>{{ edicionRef.isbn }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.edicion.editorial">Editorial</span></dt>
+          <dd>
+            <span>{{ edicionRef.editorial }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.edicion.anioEdicion">Anio Edicion</span></dt>
+          <dd>
+            <span>{{ edicionRef.anioEdicion }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.edicion.paginas">Paginas</span></dt>
+          <dd>
+            <span>{{ edicionRef.paginas }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.edicion.idioma">Idioma</span></dt>
+          <dd>
+            <span [jhiTranslate]="'openAlephApp.Idioma.' + (edicionRef.idioma ?? 'null')">{{
+              { null: '', ES: 'ES', EN: 'EN', PT: 'PT', FR: 'FR', DE: 'DE', IT: 'IT', OTRO: 'OTRO' }[edicionRef.idioma ?? 'null']
+            }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.edicion.help.idRemoto' | translate" jhiTranslate="openAlephApp.edicion.idRemoto"
+              >Id Remoto</span
+            >
+          </dt>
+          <dd>
+            <span>{{ edicionRef.idRemoto }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.edicion.help.enlaceLectura' | translate" jhiTranslate="openAlephApp.edicion.enlaceLectura"
+              >Enlace Lectura</span
+            >
+          </dt>
+          <dd>
+            <span>{{ edicionRef.enlaceLectura }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.edicion.help.formatoLectura' | translate" jhiTranslate="openAlephApp.edicion.formatoLectura"
+              >Formato Lectura</span
+            >
+          </dt>
+          <dd>
+            <span [jhiTranslate]="'openAlephApp.FormatoLectura.' + (edicionRef.formatoLectura ?? 'null')">{{
+              { null: '', PDF: 'PDF', EPUB: 'EPUB', HTML: 'HTML', TEXTO_IMPRESO: 'TEXTO_IMPRESO' }[edicionRef.formatoLectura ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.edicion.obra">Obra</span></dt>
+          <dd>
+            @if (edicion()!.obra) {
+              <div>
+                <a [routerLink]="['/obra', edicion()!.obra?.id, 'view']">{{ edicionRef.obra?.titulo }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.edicion.fuente">Fuente</span></dt>
+          <dd>
+            @if (edicion()!.fuente) {
+              <div>
+                <a [routerLink]="['/fuente', edicion()!.fuente?.id, 'view']">{{ edicionRef.fuente?.nombre }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/edicion', edicionRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

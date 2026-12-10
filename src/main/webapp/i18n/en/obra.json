@@ -1,0 +1,38 @@
+{
+  "openAlephApp": {
+    "obra": {
+      "home": {
+        "title": "Obras",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Obra",
+        "createOrEditLabel": "Create or edit a Obra",
+        "notFound": "No Obras found"
+      },
+      "created": "A new Obra is created with identifier {{ param }}",
+      "updated": "A Obra is updated with identifier {{ param }}",
+      "deleted": "A Obra is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Obra {{ id }}?"
+      },
+      "detail": {
+        "title": "Obra"
+      },
+      "id": "ID",
+      "titulo": "Titulo",
+      "tituloNormalizado": "Titulo Normalizado",
+      "anioOriginal": "Anio Original",
+      "sinopsis": "Sinopsis",
+      "portadaUrl": "Portada Url",
+      "autor": "Autor",
+      "edicion": "Edicion",
+      "resultado": "Resultado",
+      "help": {
+        "titulo": "Titulo tal como lo publica la fuente.",
+        "tituloNormalizado": "Titulo normalizado: sin tildes, sin puntuacion y sin palabras vacias. Es la clave de fusion.",
+        "anioOriginal": "Anio de la primera publicacion de la obra.",
+        "sinopsis": "Sinopsis o descripcion, si la fuente la ofrece.",
+        "portadaUrl": "URL de la portada del libro."
+      }
+    }
+  }
+}

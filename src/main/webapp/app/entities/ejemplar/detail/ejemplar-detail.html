@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (ejemplar(); as ejemplarRef) {
+      <div>
+        <h2 data-cy="ejemplarDetailsHeading"><span jhiTranslate="openAlephApp.ejemplar.detail.title">Ejemplar</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ ejemplarRef.id }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.ejemplar.help.codigoBarras' | translate" jhiTranslate="openAlephApp.ejemplar.codigoBarras"
+              >Codigo Barras</span
+            >
+          </dt>
+          <dd>
+            <span>{{ ejemplarRef.codigoBarras }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.ejemplar.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'openAlephApp.EstadoEjemplar.' + (ejemplarRef.estado ?? 'null')">{{
+              { null: '', DISPONIBLE: 'DISPONIBLE', PRESTADO: 'PRESTADO', RESERVADO: 'RESERVADO', DESTRUIDO: 'DESTRUIDO' }[
+                ejemplarRef.estado ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.ejemplar.help.ubicacion' | translate" jhiTranslate="openAlephApp.ejemplar.ubicacion"
+              >Ubicacion</span
+            >
+          </dt>
+          <dd>
+            <span>{{ ejemplarRef.ubicacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.ejemplar.edicion">Edicion</span></dt>
+          <dd>
+            @if (ejemplar()!.edicion) {
+              <div>
+                <a [routerLink]="['/edicion', ejemplar()!.edicion?.id, 'view']">{{ ejemplarRef.edicion?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/ejemplar', ejemplarRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

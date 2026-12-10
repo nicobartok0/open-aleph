@@ -1,0 +1,193 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-obra-heading" data-cy="ObraCreateUpdateHeading" jhiTranslate="openAlephApp.obra.home.createOrEditLabel">
+        Crear o editar Obra
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let tituloRef = editForm.get('titulo')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_titulo"
+            [ngbTooltip]="'openAlephApp.obra.help.titulo' | translate"
+            jhiTranslate="openAlephApp.obra.titulo"
+            >Titulo</label
+          >
+          <input type="text" class="form-control" name="titulo" id="field_titulo" data-cy="titulo" formControlName="titulo" />
+          @if (tituloRef.invalid && (tituloRef.dirty || tituloRef.touched)) {
+            <div>
+              @if (tituloRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (tituloRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '300' }"
+                  >Este campo no puede superar más de 300 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let tituloNormalizadoRef = editForm.get('tituloNormalizado')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_tituloNormalizado"
+            [ngbTooltip]="'openAlephApp.obra.help.tituloNormalizado' | translate"
+            jhiTranslate="openAlephApp.obra.tituloNormalizado"
+            >Titulo Normalizado</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="tituloNormalizado"
+            id="field_tituloNormalizado"
+            data-cy="tituloNormalizado"
+            formControlName="tituloNormalizado"
+          />
+          @if (tituloNormalizadoRef.invalid && (tituloNormalizadoRef.dirty || tituloNormalizadoRef.touched)) {
+            <div>
+              @if (tituloNormalizadoRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (tituloNormalizadoRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '300' }"
+                  >Este campo no puede superar más de 300 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let anioOriginalRef = editForm.get('anioOriginal')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_anioOriginal"
+            [ngbTooltip]="'openAlephApp.obra.help.anioOriginal' | translate"
+            jhiTranslate="openAlephApp.obra.anioOriginal"
+            >Anio Original</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="anioOriginal"
+            id="field_anioOriginal"
+            data-cy="anioOriginal"
+            formControlName="anioOriginal"
+          />
+          @if (anioOriginalRef.invalid && (anioOriginalRef.dirty || anioOriginalRef.touched)) {
+            <div>
+              @if (anioOriginalRef.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '-3000' }"
+                  >Este campo debe ser mayor que -3000.</small
+                >
+              }
+              @if (anioOriginalRef.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: '2200' }"
+                  >Este campo no puede ser mayor que 2200.</small
+                >
+              }
+              <small class="form-text text-danger" [hidden]="!anioOriginalRef.errors?.number" jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let sinopsisRef = editForm.get('sinopsis')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_sinopsis"
+            [ngbTooltip]="'openAlephApp.obra.help.sinopsis' | translate"
+            jhiTranslate="openAlephApp.obra.sinopsis"
+            >Sinopsis</label
+          >
+          <input type="text" class="form-control" name="sinopsis" id="field_sinopsis" data-cy="sinopsis" formControlName="sinopsis" />
+          @if (sinopsisRef.invalid && (sinopsisRef.dirty || sinopsisRef.touched)) {
+            <div>
+              @if (sinopsisRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '4000' }"
+                  >Este campo no puede superar más de 4000 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let portadaUrlRef = editForm.get('portadaUrl')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_portadaUrl"
+            [ngbTooltip]="'openAlephApp.obra.help.portadaUrl' | translate"
+            jhiTranslate="openAlephApp.obra.portadaUrl"
+            >Portada Url</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="portadaUrl"
+            id="field_portadaUrl"
+            data-cy="portadaUrl"
+            formControlName="portadaUrl"
+          />
+          @if (portadaUrlRef.invalid && (portadaUrlRef.dirty || portadaUrlRef.touched)) {
+            <div>
+              @if (portadaUrlRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '500' }"
+                  >Este campo no puede superar más de 500 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="field_autors" jhiTranslate="openAlephApp.obra.autor">Autor</label>
+          <select
+            class="form-control"
+            id="field_autors"
+            data-cy="autor"
+            multiple
+            name="autors"
+            formControlName="autors"
+            [compareWith]="compareAutor"
+          >
+            @for (autorOption of autorsSharedCollection(); track $index) {
+              <option [ngValue]="autorOption">{{ autorOption.nombre }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Guardar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+{
+  "openAlephApp": {
+    "EstadoEjemplar": {
+      "null": "",
+      "DISPONIBLE": "DISPONIBLE",
+      "PRESTADO": "PRESTADO",
+      "RESERVADO": "RESERVADO",
+      "DESTRUIDO": "DESTRUIDO"
+    }
+  }
+}

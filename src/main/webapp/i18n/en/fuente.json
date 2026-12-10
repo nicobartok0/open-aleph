@@ -1,0 +1,37 @@
+{
+  "openAlephApp": {
+    "fuente": {
+      "home": {
+        "title": "Fuentes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Fuente",
+        "createOrEditLabel": "Create or edit a Fuente",
+        "notFound": "No Fuentes found"
+      },
+      "created": "A new Fuente is created with identifier {{ param }}",
+      "updated": "A Fuente is updated with identifier {{ param }}",
+      "deleted": "A Fuente is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Fuente {{ id }}?"
+      },
+      "detail": {
+        "title": "Fuente"
+      },
+      "id": "ID",
+      "nombre": "Nombre",
+      "tipo": "Tipo",
+      "apiUrl": "Api Url",
+      "activa": "Activa",
+      "timeoutMs": "Timeout Ms",
+      "edicion": "Edicion",
+      "resultado": "Resultado",
+      "help": {
+        "nombre": "Nombre visible de la fuente en la interfaz.",
+        "tipo": "Determina que adaptador se usa para consultarla. Uno por tipo.",
+        "apiUrl": "URL base de la API. Nulo para la fuente propia (Open Aleph).",
+        "activa": "Si la fuente participa de las consultas.",
+        "timeoutMs": "Milisegundos que se espera su respuesta antes de abandonar. Nulo si no aplica."
+      }
+    }
+  }
+}

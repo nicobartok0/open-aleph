@@ -1,0 +1,219 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-resultado-de-consulta-heading"
+        data-cy="ResultadoDeConsultaCreateUpdateHeading"
+        jhiTranslate="openAlephApp.resultadoDeConsulta.home.createOrEditLabel"
+      >
+        Crear o editar Resultado De Consulta
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let idRemotoRef = editForm.get('idRemoto')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_idRemoto"
+            [ngbTooltip]="'openAlephApp.resultadoDeConsulta.help.idRemoto' | translate"
+            jhiTranslate="openAlephApp.resultadoDeConsulta.idRemoto"
+            >Id Remoto</label
+          >
+          <input type="text" class="form-control" name="idRemoto" id="field_idRemoto" data-cy="idRemoto" formControlName="idRemoto" />
+          @if (idRemotoRef.invalid && (idRemotoRef.dirty || idRemotoRef.touched)) {
+            <div>
+              @if (idRemotoRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (idRemotoRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '120' }"
+                  >Este campo no puede superar más de 120 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let tituloCrudoRef = editForm.get('tituloCrudo')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_tituloCrudo"
+            [ngbTooltip]="'openAlephApp.resultadoDeConsulta.help.tituloCrudo' | translate"
+            jhiTranslate="openAlephApp.resultadoDeConsulta.tituloCrudo"
+            >Titulo Crudo</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="tituloCrudo"
+            id="field_tituloCrudo"
+            data-cy="tituloCrudo"
+            formControlName="tituloCrudo"
+          />
+          @if (tituloCrudoRef.invalid && (tituloCrudoRef.dirty || tituloCrudoRef.touched)) {
+            <div>
+              @if (tituloCrudoRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (tituloCrudoRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '300' }"
+                  >Este campo no puede superar más de 300 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let autorCrudoRef = editForm.get('autorCrudo')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_autorCrudo"
+            [ngbTooltip]="'openAlephApp.resultadoDeConsulta.help.autorCrudo' | translate"
+            jhiTranslate="openAlephApp.resultadoDeConsulta.autorCrudo"
+            >Autor Crudo</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="autorCrudo"
+            id="field_autorCrudo"
+            data-cy="autorCrudo"
+            formControlName="autorCrudo"
+          />
+          @if (autorCrudoRef.invalid && (autorCrudoRef.dirty || autorCrudoRef.touched)) {
+            <div>
+              @if (autorCrudoRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '300' }"
+                  >Este campo no puede superar más de 300 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_anioCrudo" jhiTranslate="openAlephApp.resultadoDeConsulta.anioCrudo">Anio Crudo</label>
+          <input type="number" class="form-control" name="anioCrudo" id="field_anioCrudo" data-cy="anioCrudo" formControlName="anioCrudo" />
+        </div>
+
+        @let puntajeRef = editForm.get('puntaje')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_puntaje"
+            [ngbTooltip]="'openAlephApp.resultadoDeConsulta.help.puntaje' | translate"
+            jhiTranslate="openAlephApp.resultadoDeConsulta.puntaje"
+            >Puntaje</label
+          >
+          <input type="number" class="form-control" name="puntaje" id="field_puntaje" data-cy="puntaje" formControlName="puntaje" />
+          @if (puntajeRef.invalid && (puntajeRef.dirty || puntajeRef.touched)) {
+            <div>
+              @if (puntajeRef.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              @if (puntajeRef.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: '1' }"
+                  >Este campo no puede ser mayor que 1.</small
+                >
+              }
+              <small class="form-text text-danger" [hidden]="!puntajeRef.errors?.number" jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_consulta" jhiTranslate="openAlephApp.resultadoDeConsulta.consulta">Consulta</label>
+          <select
+            class="form-control"
+            id="field_consulta"
+            data-cy="consulta"
+            name="consulta"
+            formControlName="consulta"
+            [compareWith]="compareConsulta"
+          >
+            @if (editForm.get(['consulta'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (consultaOption of consultasSharedCollection(); track $index) {
+              <option [ngValue]="consultaOption">{{ consultaOption.termino }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['consulta'])!.invalid && (editForm.get(['consulta'])!.dirty || editForm.get(['consulta'])!.touched)) {
+          <div>
+            @if (editForm.get(['consulta'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fuente" jhiTranslate="openAlephApp.resultadoDeConsulta.fuente">Fuente</label>
+          <select
+            class="form-control"
+            id="field_fuente"
+            data-cy="fuente"
+            name="fuente"
+            formControlName="fuente"
+            [compareWith]="compareFuente"
+          >
+            @if (editForm.get(['fuente'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (fuenteOption of fuentesSharedCollection(); track $index) {
+              <option [ngValue]="fuenteOption">{{ fuenteOption.nombre }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['fuente'])!.invalid && (editForm.get(['fuente'])!.dirty || editForm.get(['fuente'])!.touched)) {
+          <div>
+            @if (editForm.get(['fuente'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_obra" jhiTranslate="openAlephApp.resultadoDeConsulta.obra">Obra</label>
+          <select class="form-control" id="field_obra" data-cy="obra" name="obra" formControlName="obra" [compareWith]="compareObra">
+            <option [ngValue]="null"></option>
+            @for (obraOption of obrasSharedCollection(); track $index) {
+              <option [ngValue]="obraOption">{{ obraOption.titulo }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Guardar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

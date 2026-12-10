@@ -1,0 +1,38 @@
+{
+  "openAlephApp": {
+    "consulta": {
+      "home": {
+        "title": "Consultas",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Consulta",
+        "createOrEditLabel": "Create or edit a Consulta",
+        "notFound": "No Consultas found"
+      },
+      "created": "A new Consulta is created with identifier {{ param }}",
+      "updated": "A Consulta is updated with identifier {{ param }}",
+      "deleted": "A Consulta is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Consulta {{ id }}?"
+      },
+      "detail": {
+        "title": "Consulta"
+      },
+      "id": "ID",
+      "termino": "Termino",
+      "ejecutadaEn": "Ejecutada En",
+      "duracionMs": "Duracion Ms",
+      "cantidadTotal": "Cantidad Total",
+      "cantidadFusionada": "Cantidad Fusionada",
+      "exito": "Exito",
+      "usuario": "Usuario",
+      "resultado": "Resultado",
+      "help": {
+        "termino": "Texto que busco el usuario.",
+        "duracionMs": "Cuanto tardo la consulta completa.",
+        "cantidadTotal": "Resultados crudos que devolvieron todas las fuentes juntas.",
+        "cantidadFusionada": "Resultados despues de fusionar las obras repetidas.",
+        "exito": "False si alguna fuente fallo. La busqueda igual devuelve resultados parciales."
+      }
+    }
+  }
+}

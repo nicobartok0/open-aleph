@@ -1,0 +1,32 @@
+{
+  "openAlephApp": {
+    "ejemplar": {
+      "home": {
+        "title": "Ejemplars",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Ejemplar",
+        "createOrEditLabel": "Crear o editar Ejemplar",
+        "notFound": "Ningún Ejemplars encontrado"
+      },
+      "created": "Un nuevo Ejemplar ha sido creado con el identificador {{ param }}",
+      "updated": "Un Ejemplar ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Ejemplar ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Ejemplar {{ id }}?"
+      },
+      "detail": {
+        "title": "Ejemplar"
+      },
+      "id": "ID",
+      "codigoBarras": "Codigo Barras",
+      "estado": "Estado",
+      "ubicacion": "Ubicacion",
+      "edicion": "Edicion",
+      "prestamo": "Prestamo",
+      "help": {
+        "codigoBarras": "Codigo de barras del ejemplar fisico.",
+        "ubicacion": "Estanteria o deposito donde esta el ejemplar."
+      }
+    }
+  }
+}

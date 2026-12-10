@@ -1,0 +1,14 @@
+{
+  "openAlephApp": {
+    "Idioma": {
+      "null": "",
+      "ES": "ES",
+      "EN": "EN",
+      "PT": "PT",
+      "FR": "FR",
+      "DE": "DE",
+      "IT": "IT",
+      "OTRO": "OTRO"
+    }
+  }
+}

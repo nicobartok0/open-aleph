@@ -1,0 +1,24 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "openAleph",
+    "buildTool": "maven",
+    "cacheProvider": "ehcache",
+    "clientFramework": "angular",
+    "creationTimestamp": 1702666167689,
+    "databaseType": "sql",
+    "devDatabaseType": "postgresql",
+    "enableHibernateCache": true,
+    "enableTranslation": true,
+    "entities": ["Fuente", "Obra", "Autor", "Edicion", "Ejemplar", "Prestamo", "Consulta", "ResultadoDeConsulta"],
+    "jhipsterVersion": "9.2.0",
+    "jwtSecretKey": "MjUzNWVkNDgxNGY4NmQ4MTFjMTQwYWYzZWUzN2I1ZGY1ZWI2YTZjMGY5MzM2OGRlYTZkNzRjZDRiNGZiY2I2MmJhZmQ2ZmNiNTdlNTc4NjI2YmI1NzhmMjdiZWM3YWMyY2Y3NmVlMTM5ZTUxODhlZjExNGMyYmQ2MDcyODZkZGI=",
+    "languages": ["es", "en"],
+    "lastLiquibaseTimestamp": 1702666647000,
+    "nativeLanguage": "es",
+    "packageName": "ar.edu.um.isa.openaleph",
+    "prodDatabaseType": "postgresql",
+    "testFrameworks": ["cypress"]
+  }
+}

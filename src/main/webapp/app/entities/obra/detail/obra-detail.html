@@ -1,0 +1,73 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (obra(); as obraRef) {
+      <div>
+        <h2 data-cy="obraDetailsHeading"><span jhiTranslate="openAlephApp.obra.detail.title">Obra</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ obraRef.id }}</span>
+          </dd>
+          <dt><span [ngbTooltip]="'openAlephApp.obra.help.titulo' | translate" jhiTranslate="openAlephApp.obra.titulo">Titulo</span></dt>
+          <dd>
+            <span>{{ obraRef.titulo }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.obra.help.tituloNormalizado' | translate" jhiTranslate="openAlephApp.obra.tituloNormalizado"
+              >Titulo Normalizado</span
+            >
+          </dt>
+          <dd>
+            <span>{{ obraRef.tituloNormalizado }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.obra.help.anioOriginal' | translate" jhiTranslate="openAlephApp.obra.anioOriginal"
+              >Anio Original</span
+            >
+          </dt>
+          <dd>
+            <span>{{ obraRef.anioOriginal }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.obra.help.sinopsis' | translate" jhiTranslate="openAlephApp.obra.sinopsis">Sinopsis</span>
+          </dt>
+          <dd>
+            <span>{{ obraRef.sinopsis }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.obra.help.portadaUrl' | translate" jhiTranslate="openAlephApp.obra.portadaUrl"
+              >Portada Url</span
+            >
+          </dt>
+          <dd>
+            <span>{{ obraRef.portadaUrl }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.obra.autor">Autor</span></dt>
+          <dd>
+            @for (autor of obraRef.autors; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/autor', autor.id, 'view']">{{ autor?.nombre }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/obra', obraRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (prestamo(); as prestamoRef) {
+      <div>
+        <h2 data-cy="prestamoDetailsHeading"><span jhiTranslate="openAlephApp.prestamo.detail.title">Prestamo</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ prestamoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.prestamo.prestadoEn">Prestado En</span></dt>
+          <dd>
+            <span>{{ prestamoRef.prestadoEn | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.prestamo.venceEn">Vence En</span></dt>
+          <dd>
+            <span>{{ prestamoRef.venceEn | formatMediumDatetime }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'openAlephApp.prestamo.help.devueltoEn' | translate" jhiTranslate="openAlephApp.prestamo.devueltoEn"
+              >Devuelto En</span
+            >
+          </dt>
+          <dd>
+            <span>{{ prestamoRef.devueltoEn | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.prestamo.notas">Notas</span></dt>
+          <dd>
+            <span>{{ prestamoRef.notas }}</span>
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.prestamo.ejemplar">Ejemplar</span></dt>
+          <dd>
+            @if (prestamo()!.ejemplar) {
+              <div>
+                <a [routerLink]="['/ejemplar', prestamo()!.ejemplar?.id, 'view']">{{ prestamoRef.ejemplar?.codigoBarras }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="openAlephApp.prestamo.usuario">Usuario</span></dt>
+          <dd>
+            <span>{{ prestamoRef.usuario?.login }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/prestamo', prestamoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

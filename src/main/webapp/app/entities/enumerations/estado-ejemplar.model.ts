@@ -1,0 +1,9 @@
+export enum EstadoEjemplar {
+  DISPONIBLE = 'DISPONIBLE',
+
+  PRESTADO = 'PRESTADO',
+
+  RESERVADO = 'RESERVADO',
+
+  DESTRUIDO = 'DESTRUIDO',
+}

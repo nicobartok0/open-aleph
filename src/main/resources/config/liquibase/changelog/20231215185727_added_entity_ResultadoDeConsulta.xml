@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity ResultadoDeConsulta.
+    -->
+    <changeSet id="20231215185727-1" author="jhipster">
+        <createTable tableName="resultado_de_consulta" remarks="Lo que respondio una fuente para una consulta, tal cual lo respondio.\n\nSe guarda en crudo (`tituloCrudo`, `autorCrudo`, `anioCrudo`) y\ndespues de la normalizacion se enlaza con la `obra` que le\ncorresponde. Guardar el crudo es lo que hace auditable la fusion.">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="id_remoto" type="varchar(120)" remarks="Identificador del resultado dentro de la fuente.">
+                <constraints nullable="false" />
+            </column>
+            <column name="titulo_crudo" type="varchar(300)" remarks="Titulo tal como lo devolvio la fuente.">
+                <constraints nullable="false" />
+            </column>
+            <column name="autor_crudo" type="varchar(300)" remarks="Autor tal como lo devolvio la fuente.">
+                <constraints nullable="true" />
+            </column>
+            <column name="anio_crudo" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="puntaje" type="double" remarks="Puntaje de relevancia que asigno la fuente.">
+                <constraints nullable="true" />
+            </column>
+            <column name="consulta_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="fuente_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="obra_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20231215185727-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/resultado_de_consulta.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="resultado_de_consulta"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="id_remoto" type="string"/>
+            <column name="titulo_crudo" type="string"/>
+            <column name="autor_crudo" type="string"/>
+            <column name="anio_crudo" type="numeric"/>
+            <column name="puntaje" type="numeric"/>
+            <column name="consulta_id" type="numeric"/>
+            <column name="fuente_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>
