@@ -1,0 +1,270 @@
+// =====================================================================
+//  Open Aleph · Portal unificado de bibliotecas
+//  Ingenieria de Software Aplicada  ·  Universidad de Mendoza · 2026
+//
+//  Pegar este archivo en https://start.jhipster.tech/jdl-studio/
+//  para ver el diagrama entidad-relacion, o generar directamente con:
+//      jhipster jdl open-aleph.jh
+//
+//  Este archivo es la fuente de verdad del proyecto. El codigo Java y
+//  TypeScript que genera son una consecuencia: se pueden borrar y
+//  regenerar desde aca.
+//
+//  NOTA: los campos que son relaciones (obra, fuente, ejemplar, usuario)
+//  NO se declaran aca. Se declaran una sola vez, en el bloque
+//  `relationship` del final del archivo.
+// =====================================================================
+
+application {
+  config {
+    baseName openAleph
+    applicationType monolith
+    packageName ar.edu.um.isa.openaleph
+
+    authenticationType jwt
+
+    databaseType sql
+    devDatabaseType postgresql
+    prodDatabaseType postgresql
+    cacheProvider ehcache
+    enableHibernateCache true
+
+    clientFramework angular
+    buildTool maven
+
+    enableTranslation true
+    nativeLanguage es
+    languages [es, en]
+
+    testFrameworks [cypress]
+  }
+  entities *
+}
+
+// ---------------------------------------------------------------------
+// 1 · FUENTES  ·  de donde saca el portal los datos
+// ---------------------------------------------------------------------
+
+/**
+ * Un catalogo que consulta el portal. Puede ser una API externa
+ * (Open Library, Apple Books, Internet Archive) o la propia biblioteca
+ * de Open Aleph, que tambien se modela como una fuente.
+ *
+ * `tipo` identifica el adaptador de codigo que sabe hablarle: agregar
+ * una API nueva es agregar una fila aqui, no cambiar el esquema.
+ */
+entity Fuente {
+  /** Nombre visible de la fuente en la interfaz. */
+  nombre String required maxlength(60)
+  /** Determina que adaptador se usa para consultarla. Uno por tipo. */
+  tipo TipoFuente required unique
+  /** URL base de la API. Nulo para la fuente propia (Open Aleph). */
+  apiUrl String maxlength(500)
+  /** Si la fuente participa de las consultas. */
+  activa Boolean required
+  /** Milisegundos que se espera su respuesta antes de abandonar. Nulo si no aplica. */
+  timeoutMs Integer min(500) max(30000)
+}
+
+/**
+ * Los catalogos que el portal consulta. El valor identifica el adaptador.
+ */
+enum TipoFuente {
+  OPEN_LIBRARY,
+  APPLE_BOOKS,
+  INTERNET_ARCHIVE,
+  OPEN_ALEPH
+}
+
+// ---------------------------------------------------------------------
+// 2 · CATALOGO UNIFICADO  ·  las obras, sin importar de donde vinieron
+// ---------------------------------------------------------------------
+
+/**
+ * Una obra, en el sentido en que la entiende el dominio: el libro que
+ * el usuario busca, no la edicion concreta ni el archivo digital.
+ *
+ * La misma obra puede existir en varias fuentes con titulos distintos
+ * ("Noches Blancas" en Open Library, "Las noches blancas" en Internet
+ * Archive). Por eso existe `tituloNormalizado`: es la clave con la que
+ * el portal decide que dos resultados son la misma obra.
+ */
+entity Obra {
+  /** Titulo tal como lo publica la fuente. */
+  titulo String required maxlength(300)
+  /** Titulo normalizado: sin tildes, sin puntuacion y sin palabras vacias. Es la clave de fusion. */
+  tituloNormalizado String required maxlength(300)
+  /** Anio de la primera publicacion de la obra. */
+  anioOriginal Integer min(-3000) max(2200)
+  /** Sinopsis o descripcion, si la fuente la ofrece. */
+  sinopsis String maxlength(4000)
+  /** URL de la portada del libro. */
+  portadaUrl String maxlength(500)
+}
+
+/**
+ * Quien escribio la obra. Se referencia por nombre normalizado para
+ * poder reconocer al mismo autor escrito de distintas formas
+ * ("Dostoievski" / "Fiodor Dostoievski" / "Фёдор Достоевский").
+ */
+entity Autor {
+  /** Nombre tal como lo publica la fuente. */
+  nombre String required maxlength(200)
+  /** Nombre normalizado: es la clave de fusion de autores. */
+  nombreNormalizado String required maxlength(200)
+  anioNacimiento Integer min(-3000) max(2200)
+  anioFallecimiento Integer min(-3000) max(2200)
+}
+
+/**
+ * Una forma concreta de existir una obra: una edicion de una editorial
+ * en un ano, disponible en una fuente y con una manera de leerla.
+ *
+ * La `fuente` es obligatoria: toda edicion viene de alguna fuente, y la
+ * fuente Open Aleph es una mas.
+ */
+entity Edicion {
+  /** ISBN de la edicion, si la fuente lo conoce. */
+  isbn String maxlength(20)
+  editorial String maxlength(120)
+  anioEdicion Integer min(-3000) max(2200)
+  paginas Integer min(1) max(20000)
+  idioma Idioma required
+  /** La fuente de la que se obtuvo esta edicion. */
+  idRemoto String maxlength(120)
+  /** Donde se puede leer o descargar. */
+  enlaceLectura String maxlength(500)
+  /** En que formato se puede leer. */
+  formatoLectura FormatoLectura
+}
+
+/**
+ * Un ejemplar fisico de la biblioteca propia de Open Aleph.
+ */
+entity Ejemplar {
+  /** Codigo de barras del ejemplar fisico. */
+  codigoBarras String required unique maxlength(40)
+  estado EstadoEjemplar required
+  /** Estanteria o deposito donde esta el ejemplar. */
+  ubicacion String required maxlength(80)
+}
+
+/**
+ * Un prestamo de un ejemplar a una persona. El estado del prestamo no
+ * se guarda: se deduce de `devueltoEn` y de `venceEn`. Guardarlo seria
+ * permitir que los dos digan cosas distintas.
+ */
+entity Prestamo {
+  prestadoEn Instant required
+  venceEn Instant required
+  /** Nulo mientras el prestamo esta vigente. */
+  devueltoEn Instant
+  notas String maxlength(500)
+}
+
+enum Idioma {
+  ES,
+  EN,
+  PT,
+  FR,
+  DE,
+  IT,
+  OTRO
+}
+
+enum FormatoLectura {
+  PDF,
+  EPUB,
+  HTML,
+  TEXTO_IMPRESO
+}
+
+enum EstadoEjemplar {
+  DISPONIBLE,
+  PRESTADO,
+  RESERVADO,
+  DESTRUIDO
+}
+
+// ---------------------------------------------------------------------
+// 3 · CONSULTAS  ·  que se busco y que respondio cada fuente
+// ---------------------------------------------------------------------
+
+/**
+ * Una busqueda hecha en el portal. Se guarda entera para poder medir
+ * el comportamiento del buscador y para auditar que se consulto a cada
+ * fuente y con que resultado.
+ */
+entity Consulta {
+  /** Texto que busco el usuario. */
+  termino String required maxlength(200)
+  ejecutadaEn Instant required
+  /** Cuanto tardo la consulta completa. */
+  duracionMs Integer min(0) max(600000)
+  /** Resultados crudos que devolvieron todas las fuentes juntas. */
+  cantidadTotal Integer min(0)
+  /** Resultados despues de fusionar las obras repetidas. */
+  cantidadFusionada Integer min(0)
+  /** False si alguna fuente fallo. La busqueda igual devuelve resultados parciales. */
+  exito Boolean required
+}
+
+/**
+ * Lo que respondio una fuente para una consulta, tal cual lo respondio.
+ *
+ * Se guarda en crudo (`tituloCrudo`, `autorCrudo`, `anioCrudo`) y
+ * despues de la normalizacion se enlaza con la `obra` que le
+ * corresponde. Guardar el crudo es lo que hace auditable la fusion.
+ */
+entity ResultadoDeConsulta {
+  /** Identificador del resultado dentro de la fuente. */
+  idRemoto String required maxlength(120)
+  /** Titulo tal como lo devolvio la fuente. */
+  tituloCrudo String required maxlength(300)
+  /** Autor tal como lo devolvio la fuente. */
+  autorCrudo String maxlength(300)
+  anioCrudo Integer
+  /** Puntaje de relevancia que asigno la fuente. */
+  puntaje Double min(0) max(1)
+}
+
+// ---------------------------------------------------------------------
+// RELACIONES
+// ---------------------------------------------------------------------
+
+relationship ManyToOne {
+  Edicion{obra(titulo) required} to Obra{edicion}
+  Edicion{fuente(nombre) required} to Fuente{edicion}
+  Ejemplar{edicion required} to Edicion{ejemplar}
+  ResultadoDeConsulta{consulta(termino) required} to Consulta{resultado}
+  ResultadoDeConsulta{fuente(nombre) required} to Fuente{resultado}
+  ResultadoDeConsulta{obra(titulo)} to Obra{resultado}
+  Prestamo{ejemplar(codigoBarras) required} to Ejemplar{prestamo}
+}
+
+/**
+ * Una obra puede tener varios autores y un autor varias obras.
+ */
+relationship ManyToMany {
+  Obra{autor(nombre)} to Autor{obra}
+}
+
+/**
+ * Las personas son el User que ya trae JHipster: no lo reinventamos.
+ */
+relationship ManyToOne {
+  Consulta{usuario(login)} to User with builtInEntity
+  Prestamo{usuario(login) required} to User with builtInEntity
+}
+
+// ---------------------------------------------------------------------
+// OPCIONES TRANSVERSALES
+// ---------------------------------------------------------------------
+
+dto * with mapstruct
+service all with serviceClass
+
+paginate Obra, ResultadoDeConsulta, Prestamo with pagination
+paginate Edicion, Ejemplar, Consulta with infinite-scroll
+
+filter Obra, Edicion, Ejemplar, Consulta, ResultadoDeConsulta
