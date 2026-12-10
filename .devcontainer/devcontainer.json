@@ -38,10 +38,10 @@
     }
   },
 
-  "forwardPorts": [8080, 9000, 5432],
+  "forwardPorts": [8080, 4200, 5432],
   "portsAttributes": {
     "8080": { "label": "Spring Boot (API)", "onAutoForward": "notify" },
-    "9000": { "label": "Angular dev server", "onAutoForward": "openBrowser" },
+    "4200": { "label": "Angular dev server", "onAutoForward": "openBrowser" },
     "5432": { "label": "PostgreSQL", "onAutoForward": "silent" }
   },
 
