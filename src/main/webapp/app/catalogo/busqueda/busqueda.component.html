@@ -1,0 +1,70 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="mb-3">Buscar en todas las bibliotecas</h2>
+
+      <form (ngSubmit)="buscar()">
+        <div class="input-group mb-3">
+          <input
+            type="search"
+            class="form-control"
+            name="termino"
+            placeholder="Título o autor, por ejemplo: noches blancas"
+            [ngModel]="termino()"
+            (ngModelChange)="termino.set($event)"
+          />
+          <button class="btn btn-primary" type="submit" [disabled]="!termino().trim() || buscando()">
+            {{ buscando() ? 'Buscando...' : 'Buscar' }}
+          </button>
+        </div>
+      </form>
+
+      @if (error(); as mensaje) {
+        <div class="alert alert-danger">{{ mensaje }}</div>
+      }
+
+      @if (buscando() && obras().length === 0) {
+        <p class="text-muted">Buscando en las fuentes...</p>
+      }
+
+      @if (!buscando() && termino().trim() && obras().length === 0 && !error()) {
+        <p class="text-muted">No se encontraron obras para "{{ termino() }}".</p>
+      }
+
+      @if (obras().length > 0) {
+        <p class="text-muted">
+          {{ obras().length }} obra(s) en {{ fuentesTotales() }} fuente(s)
+          @if (buscando()) {
+            <span class="badge bg-info ms-2">buscando...</span>
+          }
+        </p>
+      }
+
+      <div class="row">
+        @for (obra of obras(); track trackObra($index, obra)) {
+          <div class="col-md-6 col-xl-4 mb-3">
+            <div class="card h-100">
+              @if (obra.portadaUrl) {
+                <img [src]="obra.portadaUrl" class="card-img-top" [alt]="obra.titulo" style="max-height: 220px; object-fit: cover" />
+              }
+              <div class="card-body">
+                <h5 class="card-title">{{ obra.titulo }}</h5>
+                <p class="card-text mb-1">
+                  {{ obra.autor || 'Autor desconocido' }}
+                  @if (obra.anio) {
+                    <span> · {{ obra.anio }}</span>
+                  }
+                </p>
+                <p class="card-text mb-0">
+                  @for (fuente of obra.fuentes; track fuente.nombre) {
+                    <span class="badge bg-secondary me-1">{{ fuente.nombre }}</span>
+                  }
+                </p>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -8,6 +8,7 @@
       "entities": {
         "main": "Entidades",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)",
+        "catalogo": "Buscar",
         "adminAuthority": "Authority",
         "fuente": "Fuente",
         "obra": "Obra",
