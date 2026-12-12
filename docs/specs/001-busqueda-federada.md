@@ -10,7 +10,7 @@ Fuente activa: Fuente que participa de las búsquedas. Una fuente se puede desac
 
 Título canónico: El título de una obra una vez que se le quitan las diferencias que no la identifican: las mayúsculas, las tildes, los artículos del idioma y los calificativos que el catálogo le agrega para describir la edición, como "(Ilustrado)", "y otros relatos" o "n. edición". "Las Noches Blancas", "Noches Blancas" y "Noches Blancas (Ilustrado)" tienen el mismo título canónico: "noches blancas".
 
-Autor canónico: El apellido del autor junto con la inicial de su nombre, de manera que "Fiódor Dostoievski", "F. Dostoievski" y "Dostoievsky, F." sean el mismo autor. Cuando el autor viene en otro alfabeto o no viene, el autor canónico queda vacío y la obra no se une con ninguna otra.
+Autor canónico: El apellido del autor junto con la inicial de su nombre, de manera que "Fiódor Dostoievski", "F. Dostoievski" y "Dostoievsky, F." sean el mismo autor. Como los catálogos escriben los apellidos de varias maneras, dos apellidos se consideran el mismo cuando se diferencian en dos letras o menos. Cuando el autor viene en otro alfabeto o no viene, el autor canónico queda vacío y la obra no se une con ninguna otra.
 
 Consulta: Una búsqueda hecha en el portal, con su término, el momento en que se hizo y cuántas obras encontró antes y después de unificar.
 
