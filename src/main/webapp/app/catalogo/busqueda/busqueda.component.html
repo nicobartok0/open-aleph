@@ -43,7 +43,7 @@
       <div class="row">
         @for (obra of obras(); track trackObra($index, obra)) {
           <div class="col-md-6 col-xl-4 mb-3">
-            <div class="card h-100">
+            <div class="card h-100 obra-card">
               @if (obra.portadaUrl) {
                 <img [src]="obra.portadaUrl" class="card-img-top" [alt]="obra.titulo" style="max-height: 220px; object-fit: cover" />
               }

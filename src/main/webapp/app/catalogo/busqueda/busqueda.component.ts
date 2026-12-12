@@ -49,8 +49,9 @@ export class Busqueda {
             return;
           }
           // La misma obra puede llegar varias veces, cuando otra fuente la trae
-          // tambien: se reemplaza en el mismo lugar.
-          this.indice.set(this.clave(obra), obra);
+          // tambien: se le suman las fuentes y se queda en su lugar.
+          const clave = this.clave(obra);
+          this.indice.set(clave, this.unir(this.indice.get(clave), obra));
           this.obras.set([...this.indice.values()]);
         },
         control.signal,
@@ -70,6 +71,30 @@ export class Busqueda {
   /** La clave con la que se reconoce una obra, aunque la titra el titulo. */
   clave(obra: IObraUnificada): string {
     return `${obra.tituloNormalizado}|${obra.autorNormalizado}`;
+  }
+
+  /**
+   * Junta dos apariciones de la misma obra: le suma las fuentes que todavia no
+   * tenia, se queda con el anio mas bajo y con la portada que ya tenia.
+   */
+  unir(anterior: IObraUnificada | undefined, nueva: IObraUnificada): IObraUnificada {
+    if (!anterior) {
+      return nueva;
+    }
+    const fuentes = [...anterior.fuentes];
+    for (const fuente of nueva.fuentes) {
+      if (!fuentes.some(f => f.nombre === fuente.nombre)) {
+        fuentes.push(fuente);
+      }
+    }
+    const anio = anterior.anio !== null && nueva.anio !== null ? Math.min(anterior.anio, nueva.anio) : (anterior.anio ?? nueva.anio);
+    return {
+      ...nueva,
+      titulo: anterior.titulo || nueva.titulo,
+      anio,
+      portadaUrl: anterior.portadaUrl ?? nueva.portadaUrl,
+      fuentes,
+    };
   }
 
   /** Cuantas fuentes respondieron, contadas una sola vez por nombre. */
