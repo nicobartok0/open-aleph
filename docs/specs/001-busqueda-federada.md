@@ -34,6 +34,8 @@ Mismo título, autor distinto: Dos obras que comparten título canónico pero ti
 
 Autor ausente o en otro alfabeto: Un resultado sin autor no se une con ningún otro, ni aunque el título canónico coincida. Se muestra como una obra propia, con su fuente.
 
+Autor con varios nombres escritos: Cuando el autor viene con más de un nombre, separados por "y", por una barra o por un punto y coma, se identifica por el primero, que es el principal. "Fiodor Dostoyevski & Golden Deer Classics" es el mismo autor que "Fiodor Dostoyevski".
+
 Título con calificativo: Un título que el catálogo califica para describir la edición es la misma obra que el título sin calificar. Ejemplo: "Noches Blancas (Ilustrado)" y "Noches Blancas" se muestran en un solo recuadro con las dos fuentes.
 
 Una fuente que falla o tarda mucho: La búsqueda no falla. Se sigue mostrando lo que trajeron las demás fuentes y esa fuente no aparece en el recuadro de ninguna obra. Como los resultados ya se van mostrando a medida que llegan, una fuente que no contesta no impide ver lo que ya se encontró.

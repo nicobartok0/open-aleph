@@ -146,6 +146,21 @@ class BusquedaFederadaServiceTest {
     }
 
     @Test
+    @DisplayName("un autor con varios nombres escrita se identifica por el primero")
+    void unAutorConVariosNombresSeIdentificaPorElPrimero() {
+        service = new BusquedaFederadaService(
+            List.of(
+                fuente("Open Library", DE_OPEN_LIBRARY),
+                fuente("Apple Books", resultado("999", "Noches Blancas", "Fiodor Dostoyevski & Golden Deer Classics", 2018))
+            )
+        );
+
+        List<ObraUnificada> resultado = service.buscar("noches blancas", obra -> {});
+
+        assertThat(resultado).hasSize(1);
+    }
+
+    @Test
     @DisplayName("una fuente que no responde no impide ver lo que trajeron las demas")
     void unaFuenteQueFallaNoImpideVerLoQueTrajeronLasDemas() {
         service = new BusquedaFederadaService(List.of(fuenteCaida("Open Library"), fuente("Apple Books", DE_APPLE_BOOKS)));

@@ -96,8 +96,9 @@ public class Normalizador {
         if (autor == null || autor.isBlank()) {
             return "";
         }
-        // De varios autores se toma el primero, que es el principal.
-        String primero = autor.split("/|;|\\|")[0].trim();
+        // De varios autores se toma el primero, que es el principal. Los catalogos los
+        // escriben separados por barra, punto y coma, barra vertical o "y".
+        String primero = autor.split("/|;|\\||&")[0].trim();
         if (primero.isEmpty()) {
             return "";
         }
