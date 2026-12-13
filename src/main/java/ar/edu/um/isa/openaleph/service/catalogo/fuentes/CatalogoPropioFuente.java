@@ -3,7 +3,7 @@ package ar.edu.um.isa.openaleph.service.catalogo.fuentes;
 import ar.edu.um.isa.openaleph.domain.Autor;
 import ar.edu.um.isa.openaleph.domain.Obra;
 import ar.edu.um.isa.openaleph.domain.enumeration.TipoFuente;
-import ar.edu.um.isa.openaleph.repository.ObraRepository;
+import ar.edu.um.isa.openaleph.repository.catalogo.CatalogoPropioRepository;
 import ar.edu.um.isa.openaleph.service.catalogo.FuenteDeLibros;
 import ar.edu.um.isa.openaleph.service.catalogo.ResultadoDeFuente;
 import java.util.ArrayList;
@@ -18,10 +18,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class CatalogoPropioFuente implements FuenteDeLibros {
 
-    private final ObraRepository obraRepository;
+    private final CatalogoPropioRepository obraRepository;
     private final RegistroDeFuentes registro;
 
-    public CatalogoPropioFuente(ObraRepository obraRepository, RegistroDeFuentes registro) {
+    public CatalogoPropioFuente(CatalogoPropioRepository obraRepository, RegistroDeFuentes registro) {
         this.obraRepository = obraRepository;
         this.registro = registro;
     }
@@ -37,7 +37,7 @@ public class CatalogoPropioFuente implements FuenteDeLibros {
             return List.of();
         }
         List<ResultadoDeFuente> resultados = new ArrayList<>();
-        for (Obra obra : obraRepository.findAll()) {
+        for (Obra obra : obraRepository.findAllConAutores()) {
             resultados.add(
                 new ResultadoDeFuente(
                     "obra:" + obra.getId(),

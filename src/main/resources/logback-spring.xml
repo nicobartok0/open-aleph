@@ -66,9 +66,33 @@
     <!-- jhipster-needle-logback-add-log - JHipster will add a new log with level -->
 
     <springProperty name="log.level" source="logging.level.root" defaultValue="INFO" />
-    <root level="${log.level}">
-        <appender-ref ref="CONSOLE" />
-    </root>
+
+    <!-- Destino del stack de logs. Se cambia por entorno, sin tocar este archivo:
+         -Dlogging.logstash.destination=logstash:5000 -->
+    <springProperty name="logstashDestination" source="logging.logstash.destination" defaultValue="localhost:5000" />
+
+    <!-- Con el perfil "elk" los logs tambien se mandan a Logstash, en JSON, por TCP.
+         Sin ese perfil la app escribe solo por consola. -->
+    <springProfile name="elk">
+        <appender name="LOGSTASH" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+            <destination>${logstashDestination}</destination>
+            <keepAliveDuration>5 minutes</keepAliveDuration>
+            <reconnectionDelay>1000</reconnectionDelay>
+            <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+                <customFields>{"application":"open-aleph","service":"open-aleph"}</customFields>
+            </encoder>
+        </appender>
+        <root level="${log.level}">
+            <appender-ref ref="CONSOLE" />
+            <appender-ref ref="LOGSTASH" />
+        </root>
+    </springProfile>
+
+    <springProfile name="!elk">
+        <root level="${log.level}">
+            <appender-ref ref="CONSOLE" />
+        </root>
+    </springProfile>
 
     <!-- Prevent logback from outputting its own status -->
     <statusListener class="ch.qos.logback.core.status.NopStatusListener"/>
