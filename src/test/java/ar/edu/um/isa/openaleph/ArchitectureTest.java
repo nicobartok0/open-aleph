@@ -3,14 +3,10 @@ package ar.edu.um.isa.openaleph;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 import com.tngtech.archunit.core.domain.JavaClass;
-import com.tngtech.archunit.core.domain.JavaFieldAccess;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
-import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
-import com.tngtech.archunit.lang.ConditionEvents;
-import com.tngtech.archunit.lang.SimpleConditionEvent;
 
 /**
  * Reglas de arquitectura del portal.
@@ -107,34 +103,14 @@ class ArchitectureTest {
         .because("acceder a la base y exponer HTTP son cosas separadas");
 
     /**
-     * Nadie escribe en la consola: los logs salen por SLF4J, que es lo que
-     * despues alimenta a Logstash y a Kibana.
+     * Nadie escribe en la consola ni lee el entorno a mano: los logs salen por
+     * SLF4J (que es lo que despues alimenta a Logstash y a Kibana) y la
+     * configuracion entra por las propiedades de Spring.
      */
     @ArchTest
-    static final ArchRule nadieImprimeEnLaConsola = noClasses().should(new NoImprimeEnLaConsola());
-
-    /** Condicion propia: detecta accesos a System.out / System.err. */
-    private static final class NoImprimeEnLaConsola extends ArchCondition<JavaClass> {
-
-        NoImprimeEnLaConsola() {
-            super("no imprime en la consola");
-        }
-
-        @Override
-        public void check(JavaClass item, ConditionEvents events) {
-            for (JavaFieldAccess acceso : item.getFieldAccessesFromSelf()) {
-                if (esSalidaPorConsola(acceso)) {
-                    events.add(SimpleConditionEvent.violated(item, "accede a " + acceso.getTarget().getFullName()));
-                }
-            }
-        }
-
-        private boolean esSalidaPorConsola(JavaFieldAccess acceso) {
-            if (!acceso.getTargetOwner().isEquivalentTo(System.class)) {
-                return false;
-            }
-            String nombre = acceso.getTarget().getName();
-            return nombre.equals("out") || nombre.equals("err");
-        }
-    }
+    static final ArchRule nadieUsaLaClaseSystem = noClasses()
+        .should()
+        .dependOnClassesThat()
+        .haveFullyQualifiedName("java.lang.System")
+        .because("los logs van por SLF4J y la configuracion por Spring, no por System.out ni System.getenv");
 }

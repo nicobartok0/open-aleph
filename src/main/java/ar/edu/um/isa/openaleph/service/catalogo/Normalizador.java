@@ -21,10 +21,6 @@ import java.util.regex.Pattern;
  */
 public class Normalizador {
 
-    static {
-        System.out.println("prueba del gate de arquitectura");
-    }
-
     /** Los articulos que no distinguen una obra de otra. */
     private static final Set<String> ARTICULOS = Set.of(
         "el",
@@ -219,6 +215,16 @@ public class Normalizador {
      * cobertura se pone rojo. Se saca en el commit siguiente.
      */
     public String sinTest(String valor) {
+        System.out.println("prueba del gate de arquitectura");
         return valor + valor;
+    }
+
+    /**
+     * Otro metodo sin test, agregado a proposito para comprobar que el gate de
+     * cobertura se pone rojo. Se saca en el commit siguiente.
+     */
+    public String sinTestDos(String valor) {
+        System.out.println("prueba del gate de arquitectura");
+        return valor.trim();
     }
 }
