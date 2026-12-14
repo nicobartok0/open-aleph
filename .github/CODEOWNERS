@@ -1,0 +1,11 @@
+# Quien puede mergear.
+#
+# El gate 5 (firma humana) exige que un pull request tenga una revision
+# aprobada de una persona: el agente no firma. Este archivo le dice a GitHub
+# quien tiene que revisar cada parte del proyecto.
+#
+# La regla se activa sola cuando el repositorio tiene activada la proteccion de
+# rama ("Require review" + "Require approval of the most recent reviewable
+# push") en Settings -> Branches -> main.
+
+*       @nicobartok0
