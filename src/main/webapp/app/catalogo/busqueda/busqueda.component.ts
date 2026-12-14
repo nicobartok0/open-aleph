@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { BusquedaService } from './busqueda.service';
+import { PwaService } from '../pwa.service';
 import { IObraUnificada } from './busqueda.model';
 
 /**
@@ -16,15 +17,33 @@ import { IObraUnificada } from './busqueda.model';
   templateUrl: './busqueda.component.html',
   imports: [FormsModule],
 })
-export class Busqueda {
+export class Busqueda implements OnInit {
+  /** Donde se recuerda la ultima busqueda hecha en el portal. */
+  static readonly ULTIMA_BUSQUEDA = 'open-aleph-ultima-busqueda';
+
   readonly termino = signal('');
   readonly obras = signal<IObraUnificada[]>([]);
   readonly buscando = signal(false);
   readonly error = signal<string | null>(null);
 
   private readonly busquedaService = inject(BusquedaService);
+  private readonly pwaService = inject(PwaService);
   private readonly indice = new Map<string, IObraUnificada>();
   private control: AbortController | null = null;
+
+  ngOnInit(): void {
+    // El service worker hace que el portal se pueda instalar y siga funcionando
+    // sin conexion (spec 003).
+    this.pwaService.registrar();
+
+    // La ultima busqueda se recuerda, para poder volver a ella al abrir el
+    // portal. Sin conexion, la respuesta la saca de la cache del service worker.
+    const ultima = localStorage.getItem(Busqueda.ULTIMA_BUSQUEDA);
+    if (ultima) {
+      this.termino.set(ultima);
+      this.buscar();
+    }
+  }
 
   buscar(): void {
     const termino = this.termino().trim();
@@ -35,6 +54,8 @@ export class Busqueda {
     this.control?.abort();
     const control = new AbortController();
     this.control = control;
+
+    localStorage.setItem(Busqueda.ULTIMA_BUSQUEDA, termino);
 
     this.indice.clear();
     this.obras.set([]);
