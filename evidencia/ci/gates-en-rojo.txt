@@ -1,0 +1,26 @@
+Evidencia: los gates del pipeline frenan el merge
+
+Run en rojo: https://github.com/nicobartok0/open-aleph/actions/runs/49413183890
+Commit: d1561be · 'test: los dos gates tienen que frenar el merge'
+
+El cambio: en service/catalogo/Normalizador.java se agrego un metodo nuevo, sin
+test y con un System.out.println. El codigo se saca en el commit siguiente.
+
+=== GATE 3 · tests de arquitectura (caido) ===
+Architecture Violation [Priority: MEDIUM] - Rule 'no classes should depend on classes that have fully qualified name 'java.lang.System', because los logs van por SLF4J y la configuracion por Spring, no por System.out ni System.getenv' was violated (2 times):
+Architecture Violation [Priority: MEDIUM] - Rule 'no classes should depend on classes that have fully qualified name 'java.lang.System', because los logs van por SLF4J y la configuracion por Spring, no por System.out ni System.getenv' was violated (2 times):
+gets field <java.lang.System.out> in (Normalizador.java:218)
+gets field <java.lang.System.out> in (Normalizador.java:227)
+
+=== GATE 2 · cobertura de lo nuevo (caido en el run 49411890262) ===
+Cobertura de lo nuevo contra HEAD~1:
+
+
+El gate de cobertura NO se cumple: 50% < 80%.
+  !!  50%  1/2  service/catalogo/Normalizador.java
+
+Total: 50% de las lineas nuevas cubiertas (se pide 80%)
+Hay que cubrir el codigo nuevo o dejar de cambiarlo.
+##[error]Process completed with exit code 1.
+﻿2026-12-14T22:47:08.8772732Z Post job cleanup.
+[command]/usr/bin/git version
