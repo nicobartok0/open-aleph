@@ -147,7 +147,7 @@ console.log('');
 for (const fila of filas) {
   const marca = fila.total === 0 ? '  ' : fila.porcentaje >= minimo ? 'OK' : '!!';
   console.log(
-    `  ${marca} ${String(fila.porcentaje).padStart(3)}%  ${fila.cubiertas}/${fila.total}  ${fila.archivo.replace('src/main/java/ar/edu/um/isa/openaleph/', '')}`
+    `  ${marca} ${String(fila.porcentaje).padStart(3)}%  ${fila.cubiertas}/${fila.total}  ${fila.archivo.replace('src/main/java/ar/edu/um/isa/openaleph/', '')}`,
   );
 }
 console.log('');

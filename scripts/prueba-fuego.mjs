@@ -20,8 +20,24 @@ const BASE = (process.argv[3] || 'http://localhost:8080').replace(/\/$/, '');
 const UA = 'OpenAleph/1.0 (tp3-ingenieria-de-software-aplicada)';
 
 const STOPWORDS = new Set([
-  'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'y', 'e',
-  'the', 'of', 'a', 'an', 'le', 'les',
+  'el',
+  'la',
+  'los',
+  'las',
+  'un',
+  'una',
+  'unos',
+  'unas',
+  'de',
+  'del',
+  'y',
+  'e',
+  'the',
+  'of',
+  'a',
+  'an',
+  'le',
+  'les',
 ]);
 
 /** Normaliza un texto: minusculas, sin tildes, sin puntuacion, sin palabras vacias. */
@@ -32,7 +48,7 @@ export function normalize(text) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9\s]/g, ' ')
     .split(/\s+/)
-    .filter((w) => w && !STOPWORDS.has(w))
+    .filter(w => w && !STOPWORDS.has(w))
     .join(' ');
 }
 
@@ -51,7 +67,10 @@ export function normalizeAutor(text) {
   return `${apellido},${inicial}`;
 }
 
-const pad = (s, n) => String(s ?? '').padEnd(n).slice(0, n);
+const pad = (s, n) =>
+  String(s ?? '')
+    .padEnd(n)
+    .slice(0, n);
 
 async function getJson(url, headers = {}) {
   const res = await fetch(url, { headers: { 'User-Agent': UA, ...headers } });
@@ -64,7 +83,7 @@ async function getJson(url, headers = {}) {
 async function openLibrary(termino) {
   const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(termino)}&limit=10&fields=title,author_name,first_publish_year,key,edition_key,isbn`;
   const data = await getJson(url);
-  return (data.docs || []).map((d) => ({
+  return (data.docs || []).map(d => ({
     fuente: 'Open Library',
     id: d.key,
     titulo: d.title,
@@ -77,7 +96,7 @@ async function openLibrary(termino) {
 async function appleBooks(termino) {
   const url = `https://itunes.apple.com/search?term=${encodeURIComponent(termino)}&media=ebook&limit=10`;
   const data = await getJson(url);
-  return (data.results || []).map((r) => ({
+  return (data.results || []).map(r => ({
     fuente: 'Apple Books',
     id: r.trackId,
     titulo: r.trackName,
@@ -92,7 +111,7 @@ async function internetArchive(termino) {
     `https://archive.org/advancedsearch.php?q=${encodeURIComponent(`title:("${termino}") OR "${termino}"`)}` +
     `&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=year&fl[]=mediatype&rows=10&output=json`;
   const data = await getJson(url);
-  return (data.response?.docs || []).map((d) => ({
+  return (data.response?.docs || []).map(d => ({
     fuente: 'Internet Archive',
     id: d.identifier,
     titulo: d.title,
@@ -110,18 +129,22 @@ async function catalogoPropio(termino) {
   });
   if (!res.ok) return [];
   const token = (await res.json()).id_token;
-  const obras = await (
-    await fetch(`${BASE}/api/obras?size=50`, { headers: { Authorization: `Bearer ${token}` } })
-  ).json();
+  const obras = await (await fetch(`${BASE}/api/obras?size=50`, { headers: { Authorization: `Bearer ${token}` } })).json();
   const lista = Array.isArray(obras) ? obras : obras.content || [];
   const t = normalize(termino);
   return lista
-    .filter((o) => normalize(o.titulo).includes(t) || normalize(o.titulo).split(' ').some((w) => w.length > 3 && t.includes(w)))
-    .map((o) => ({
+    .filter(
+      o =>
+        normalize(o.titulo).includes(t) ||
+        normalize(o.titulo)
+          .split(' ')
+          .some(w => w.length > 3 && t.includes(w)),
+    )
+    .map(o => ({
       fuente: 'Open Aleph (propio)',
       id: `obra:${o.id}`,
       titulo: o.titulo,
-      autor: (o.autors || []).map((a) => a.nombre).join(' / '),
+      autor: (o.autors || []).map(a => a.nombre).join(' / '),
       anio: o.anioOriginal,
       extra: 'nuestra biblioteca',
     }));
@@ -141,7 +164,7 @@ const FUENTES = [
 
   let todos = [];
   for (const [nombre, fn] of FUENTES) {
-    let items = [];
+    let items;
     try {
       items = await fn(TERMINO);
     } catch (e) {
@@ -168,7 +191,7 @@ const FUENTES = [
   console.log('=== GRUPOS POR CLAVE NORMALIZADA (lo que se fusiona) ===');
   let fuse = 0;
   for (const [clave, items] of grupos) {
-    const fuentes = new Set(items.map((i) => i.fuente));
+    const fuentes = new Set(items.map(i => i.fuente));
     if (fuentes.size > 1) {
       fuse++;
       console.log(`  FUSIONAN (${items.length} resultados, ${fuentes.size} fuentes):`);
@@ -188,7 +211,7 @@ const FUENTES = [
   }
   let cerca = 0;
   for (const [titulo, items] of porTitulo) {
-    const autores = new Set(items.map((i) => normalizeAutor(i.autor)));
+    const autores = new Set(items.map(i => normalizeAutor(i.autor)));
     if (autores.size > 1) {
       cerca++;
       console.log(`  titulo: "${titulo}" con autores distintos:`);

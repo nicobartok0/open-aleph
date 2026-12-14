@@ -11,12 +11,17 @@ import { Injectable } from '@angular/core';
 export class PwaService {
   private readonly registrado = this.registrarAhora();
 
+  /** Registra el service worker y devuelve el registro, o null si no se pudo. */
+  registrar(): Promise<ServiceWorkerRegistration | null> {
+    return this.registrado;
+  }
+
   private registrarAhora(): Promise<ServiceWorkerRegistration | null> {
     if (!('serviceWorker' in navigator)) {
       return Promise.resolve(null);
     }
 
-    const registrar = () => navigator.serviceWorker.register('/sw.js').catch(() => null);
+    const registrar = (): Promise<ServiceWorkerRegistration | null> => navigator.serviceWorker.register('/sw.js').catch(() => null);
 
     // Si la pagina ya termino de cargar, el evento "load" no vuelve a pasar:
     // hay que registrar derecho.
@@ -26,10 +31,5 @@ export class PwaService {
     return new Promise<ServiceWorkerRegistration | null>(resolve => {
       window.addEventListener('load', () => resolve(registrar()));
     });
-  }
-
-  /** Registra el service worker y devuelve el registro, o null si no se pudo. */
-  registrar(): Promise<ServiceWorkerRegistration | null> {
-    return this.registrado;
   }
 }

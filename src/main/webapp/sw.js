@@ -13,7 +13,7 @@
  * Asi el portal se abre sin conexion y muestra la ultima busqueda hecha.
  */
 
-/* global workbox */
+/* global workbox, importScripts */
 
 importScripts('https://storage.googleapis.com/workbox-cdn/releases/7.4.0/workbox-sw.js');
 

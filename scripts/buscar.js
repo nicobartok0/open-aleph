@@ -31,8 +31,8 @@ const termino = process.argv[2] || 'noches blancas';
   const res = await fetch(`${BASE}/api/catalogo/busqueda/completa?termino=${encodeURIComponent(termino)}`, { headers });
   const obras = await res.json();
   console.log(`obras unificadas: ${obras.length}   (${Date.now() - t0} ms)`);
-  obras.forEach((o) => {
-    const fuentes = o.fuentes.map((f) => f.nombre).join(' + ');
+  obras.forEach(o => {
+    const fuentes = o.fuentes.map(f => f.nombre).join(' + ');
     console.log(`  - "${o.titulo}" | ${o.autor} | ${o.anio} | fuentes: ${fuentes}`);
   });
 
@@ -56,11 +56,11 @@ const termino = process.argv[2] || 'noches blancas';
       eventos++;
       const datos = bloque
         .split('\n')
-        .filter((l) => l.startsWith('data:'))
-        .map((l) => l.slice(5).trim())
+        .filter(l => l.startsWith('data:'))
+        .map(l => l.slice(5).trim())
         .join('');
       const obra = JSON.parse(datos);
-      const fuentes = obra.fuentes.map((f) => f.nombre).join('+');
+      const fuentes = obra.fuentes.map(f => f.nombre).join('+');
       console.log(`  [${String(Date.now() - t1).padStart(5)} ms] evento ${eventos}: "${obra.titulo}" (${fuentes})`);
     }
   }

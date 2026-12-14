@@ -45,7 +45,7 @@ function severidad(vulnerabilidad) {
         .split('/')
         .slice(1)
         .map(parte => parte.split(':'))
-        .filter(par => par.length === 2)
+        .filter(par => par.length === 2),
     );
     const impactos = [metricas.C, metricas.I, metricas.A].filter(Boolean);
     if (impactos.includes('C')) {

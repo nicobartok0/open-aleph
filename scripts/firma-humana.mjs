@@ -79,10 +79,7 @@ async function revisionesHumanas() {
   }
   const revisiones = await respuesta.json();
   return revisiones.filter(
-    revision =>
-      revision.state === 'APPROVED' &&
-      !esRobot(revision.user.login) &&
-      revision.user.login !== autorPullRequest
+    revision => revision.state === 'APPROVED' && !esRobot(revision.user.login) && revision.user.login !== autorPullRequest,
   );
 }
 

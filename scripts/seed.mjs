@@ -44,7 +44,7 @@ export function normalize(text) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9\s]/g, ' ')
     .split(/\s+/)
-    .filter((w) => w && !STOPWORDS.has(w))
+    .filter(w => w && !STOPWORDS.has(w))
     .join(' ');
 }
 
@@ -123,8 +123,7 @@ const OBRAS = [
       paginas: 671,
       idioma: 'ES',
       idRemoto: 'crimen-y-castigo-fedor-dostoiewski',
-      enlaceLectura:
-        'https://archive.org/download/crimen-y-castigo-fedor-dostoiewski/Crimen%20y%20castigo%20-%20Fedor%20Dostoiewski.pdf',
+      enlaceLectura: 'https://archive.org/download/crimen-y-castigo-fedor-dostoiewski/Crimen%20y%20castigo%20-%20Fedor%20Dostoiewski.pdf',
       formatoLectura: 'PDF',
       tipoFuente: 'OPEN_ALEPH',
       codigoBarras: 'AL-0002',
@@ -171,18 +170,9 @@ async function main() {
   //
   // OJO 2: los paths usan el plural en ingles que genera JHipster
   // (/api/autors, /api/edicions, /api/ejemplars, /api/resultado-de-consultas).
-  const ORDEN = [
-    'resultado-de-consultas',
-    'prestamos',
-    'ejemplars',
-    'edicions',
-    'obras',
-    'consultas',
-    'fuentes',
-    'autors',
-  ];
+  const ORDEN = ['resultado-de-consultas', 'prestamos', 'ejemplars', 'edicions', 'obras', 'consultas', 'fuentes', 'autors'];
   for (const recurso of ORDEN) {
-    let items = [];
+    let items;
     try {
       items = await api(`/api/${recurso}?size=500`, { token });
     } catch (e) {
@@ -267,7 +257,7 @@ async function main() {
   log('\nSiembra completa. Proximo paso: probar la busqueda federada.');
 }
 
-main().catch((e) => {
+main().catch(e => {
   console.error('ERROR:', e.message);
   process.exit(1);
 });
