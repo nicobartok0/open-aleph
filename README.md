@@ -9,6 +9,15 @@ Monolito **JHipster 9.2.0** · Spring Boot 4.0.10 · Angular 21.2.27 · PostgreS
 
 ## Cómo se levanta
 
+Dentro del dev container, un solo comando levanta todo (docker interno,
+postgres, la app, el front, ELK y el catálogo sembrado):
+
+```bash
+./scripts/setup_openaleph.sh
+```
+
+O a mano:
+
 ```bash
 # 1) la base
 docker compose -f src/main/docker/postgresql.yml up -d
@@ -17,7 +26,7 @@ docker compose -f src/main/docker/postgresql.yml up -d
 ./mvnw verify -DskipTests && java -jar target/open-aleph-0.0.1-SNAPSHOT.jar
 
 # 3) el front (http://localhost:4200/catalogo)
-npm install && npm start
+npm install --legacy-peer-deps && npm start
 ```
 
 Usuario y contraseña: `admin` / `admin`.
