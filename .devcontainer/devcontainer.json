@@ -4,7 +4,10 @@
     "dockerfile": "Dockerfile",
     "args": {
       "VARIANT": "1-21-bookworm"
-    }
+    },
+    "runArgs": [
+      "--privileged"
+    ]
   },
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
@@ -61,9 +64,6 @@
     "memory": "8gb",
     "storage": "32gb"
   },
-  "runArgs": [
-    "--privileged"
-  ],
   "mounts": [
     "source=/lib/modules,target=/lib/modules,type=bind"
   ],
