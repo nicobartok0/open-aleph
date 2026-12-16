@@ -67,5 +67,5 @@
   "mounts": [
     "source=/lib/modules,target=/lib/modules,type=bind"
   ],
-  "postStartCommand": "sudo modprobe ip_tables iptable_nat"
+  "postStartCommand": "sudo modprobe ip_tables iptable_nat || true; (pgrep -x dockerd > /dev/null || sudo nohup dockerd --host=unix:///var/run/docker.sock > /tmp/dockerd.log 2>&1 < /dev/null &); sleep 8; sudo chmod 666 /var/run/docker.sock || true"
 }
