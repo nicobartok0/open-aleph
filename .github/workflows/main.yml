@@ -50,6 +50,12 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
           cache: maven
+      - name: Configurar Testcontainers (espejo de Docker Hub)
+        run: |
+          # Los runners de GitHub comparten IP y el limite de pulls anonymous
+          # de Docker Hub se agota: testcontainers no puede bajar ni postgres
+          # ni ryuk. Con el espejo, el pull lo hace la IP del espejo.
+          echo "hub.image.name.prefix=mirror.gcr.io/" > ~/.testcontainers.properties
       - name: Compilar y correr los tests
         run: ./mvnw -ntp verify
       - name: Reporte de cobertura (JaCoCo)
@@ -162,7 +168,9 @@ jobs:
     timeout-minutes: 45
     services:
       postgres:
-        image: postgres:18.4
+        # Por el espejo de Docker Hub: en los runners de GitHub se agota el
+        # limite de pulls anonymous y la imagen no se puede bajar.
+        image: mirror.gcr.io/library/postgres:18.4
         env:
           POSTGRES_USER: openAleph
           POSTGRES_HOST_AUTH_METHOD: trust
@@ -245,7 +253,11 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Empaquetar y construir la imagen
-        run: ./mvnw -ntp verify -DskipTests -Pprod jib:dockerBuild
+        run: |
+          # La imagen base de jib tambien viene de Docker Hub, asi que en el
+          # pipeline se baja del espejo (el pom queda con el nombre oficial).
+          ./mvnw -ntp verify -DskipTests -Pprod jib:dockerBuild \
+            -Djib.from.image=mirror.gcr.io/library/eclipse-temurin:25-jre-noble
       - name: Guardar la imagen
         run: |
           docker images
