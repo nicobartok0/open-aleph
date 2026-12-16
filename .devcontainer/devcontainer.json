@@ -1,12 +1,11 @@
 {
-  "name": "ISA · OnCall (JHipster 9)",
+  "name": "ISA \u00b7 OnCall (JHipster 9)",
   "build": {
     "dockerfile": "Dockerfile",
     "args": {
       "VARIANT": "1-21-bookworm"
     }
   },
-
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
       "version": "22"
@@ -16,7 +15,6 @@
       "moby": true
     }
   },
-
   "customizations": {
     "vscode": {
       "extensions": [
@@ -37,21 +35,37 @@
       }
     }
   },
-
-  "forwardPorts": [8080, 4200, 5432],
+  "forwardPorts": [
+    8080,
+    4200,
+    5432
+  ],
   "portsAttributes": {
-    "8080": { "label": "Spring Boot (API)", "onAutoForward": "notify" },
-    "4200": { "label": "Angular dev server", "onAutoForward": "openBrowser" },
-    "5432": { "label": "PostgreSQL", "onAutoForward": "silent" }
+    "8080": {
+      "label": "Spring Boot (API)",
+      "onAutoForward": "notify"
+    },
+    "4200": {
+      "label": "Angular dev server",
+      "onAutoForward": "openBrowser"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "silent"
+    }
   },
-
   "postCreateCommand": "npm install -g generator-jhipster@9.2.0 && jhipster --version",
-
   "remoteUser": "vscode",
-
   "hostRequirements": {
     "cpus": 2,
     "memory": "8gb",
     "storage": "32gb"
-  }
+  },
+  "runArgs": [
+    "--privileged"
+  ],
+  "mounts": [
+    "source=/lib/modules,target=/lib/modules,type=bind"
+  ],
+  "postStartCommand": "sudo modprobe ip_tables iptable_nat"
 }
